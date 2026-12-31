@@ -1,0 +1,142 @@
+/* All visual tokens live here. Rebrand by editing this file only. */
+@theme static {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-white: #ffffff;
+
+  /* Sky: dark to light. Rebuild this ramp from the main brand color. */
+  --color-sky-950: #002ee9;
+  --color-sky-900: #013ff3;
+  --color-sky-800: #0155f1;
+  --color-sky-700: #006bf6;
+  --color-sky-600: #007ff6;
+  --color-sky-500: #0493f6;
+  --color-sky-400: #2ea3f6;
+  --color-sky-300: #5eb7fb;
+  --color-sky-200: #86c9fb;
+  --color-sky-glow: #0047c8;
+
+  --color-accent: #1877fa;
+  --color-accent-top: #1f7cfa;
+  --color-accent-bottom: #1470f8;
+  --color-accent-small: #1267e0;
+  --color-accent-deep: #0f56c4;
+  --color-accent-ink: #1c53e0;
+  --color-accent-tint: #f1f7ff;
+
+  --color-ink: #05070f;
+  --color-ink-body: #23262d;
+  --color-ink-muted: #5b616b;
+  --color-line: #e6e8ec;
+
+  --color-page: #fcfbfc;
+  --color-surface: #ffffff;
+  --color-tile: #f0f0f1;
+  --color-media: #f2f3f4;
+  --color-pill: #f7f6f8;
+  --color-mist-1: #f3f5f7;
+  --color-mist-2: #e6f2fc;
+  --color-mist-3: #e0f0fc;
+  --color-dock: #83858f;
+  --color-success: #12a150;
+
+  /* Clouds */
+  --color-cloud-light: #fdf4f5;
+  --color-cloud-mid: #f3ecf8;
+  --color-cloud-shade: #e4e0f8;
+
+  /* Portrait backdrops */
+  --color-portrait-cool-1: #cff4fe;
+  --color-portrait-cool-2: #7ccdf3;
+  --color-portrait-warm-1: #fff6d9;
+  --color-portrait-warm-2: #ffb9a0;
+
+  /* Illustration accents, small doses only */
+  --color-spot-orange: #f0592b;
+  --color-spot-violet: #6b4de6;
+  --color-spot-green: #12a67c;
+  --color-spot-ring: #c4475f;
+  --color-spot-cyan: #17b6cf;
+  --color-spot-coral: #ee6352;
+  --color-spot-lime: #7cb342;
+
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+
+  /* Fluid type, 375px to 1200px */
+  --text-h1: clamp(2.25rem, 1.568rem + 2.909vw, 3.75rem);
+  --text-h1--line-height: 1.1;
+  --text-h1--letter-spacing: -0.03em;
+  --text-h1--font-weight: 700;
+  --text-h2: clamp(1.875rem, 1.477rem + 1.697vw, 2.75rem);
+  --text-h2--line-height: 1.08;
+  --text-h2--letter-spacing: -0.025em;
+  --text-h2--font-weight: 600;
+  --text-serif: clamp(2.125rem, 1.727rem + 1.697vw, 3rem);
+  --text-serif--line-height: 1.13;
+  --text-serif--letter-spacing: -0.02em;
+  --text-serif--font-weight: 400;
+  --text-lead: clamp(1.0625rem, 0.977rem + 0.364vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-body: clamp(1rem, 0.972rem + 0.121vw, 1.0625rem);
+  --text-body--line-height: 1.54;
+  --text-stat-lg: clamp(2.75rem, 2.352rem + 1.697vw, 3.625rem);
+  --text-stat-lg--line-height: 1.04;
+  --text-stat-lg--letter-spacing: -0.03em;
+  --text-stat-lg--font-weight: 600;
+  --text-stat-md: clamp(2.25rem, 2.023rem + 0.97vw, 2.75rem);
+  --text-stat-md--line-height: 1.05;
+  --text-stat-md--letter-spacing: -0.03em;
+  --text-stat-md--font-weight: 600;
+  --text-title: clamp(1.25rem, 1.136rem + 0.485vw, 1.5rem);
+  --text-title--line-height: 1.25;
+  --text-title--letter-spacing: -0.015em;
+  --text-title--font-weight: 600;
+  --text-card: clamp(1.3125rem, 1.256rem + 0.242vw, 1.4375rem);
+  --text-card--line-height: 1.22;
+  --text-card--letter-spacing: -0.015em;
+  --text-card--font-weight: 600;
+  --text-copy: 1rem;
+  --text-copy--line-height: 1.4;
+  --text-label: clamp(0.8125rem, 0.727rem + 0.364vw, 1rem);
+  --text-label--line-height: 1.3;
+  --text-label--letter-spacing: 0.06em;
+  --text-label--font-weight: 500;
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.31;
+
+  --radius-tile: 16px;
+  --radius-card: 24px;
+  --radius-media: 17px;
+  --radius-button: 18px;
+  --radius-panel: 32px;
+
+  --shadow-card: 0 1px 2px rgb(20 50 100 / 0.04), 0 8px 24px rgb(20 50 100 / 0.05);
+  --shadow-raised: 0 12px 32px rgb(20 50 100 / 0.12);
+  --shadow-dock: 0 20px 40px rgb(40 60 100 / 0.22);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Before / after cards */
+@theme static {
+  --color-before-1: #2c1414;
+  --color-before-2: #231112;
+  --color-before-3: #2b1520;
+  --color-before-edge: #7a3a38;
+  --color-before-icon: #ea7a73;
+  --color-before-title: #efc1be;
+  --color-after-1: #0f2214;
+  --color-after-2: #14231d;
+  --color-after-3: #10222c;
+  --color-after-edge: #3f7a50;
+  --color-after-icon: #6fd483;
+  --color-after-title: #b9e6c1;
+
+  /* Dark tile panel under the video */
+  --color-night: #0b1a17;
+  --color-night-tile: #1a2725;
+  --color-night-edge: #2a3936;
+  --color-night-text: #a9b6b1;
+}

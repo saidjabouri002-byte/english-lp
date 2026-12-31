@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@import "../styles/theme.css";
+
+:root {
+  --gutter: 20px;
+  --section: 64px;
+  --wide: min(1010px, 100vw - 2 * var(--gutter));
+}
+@media (min-width: 768px) {
+  :root { --gutter: 28px; --section: 76px; }
+}
+@media (min-width: 1200px) {
+  :root { --gutter: 32px; --section: 88px; }
+}
+
+@layer base {
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-page);
+  color: var(--color-ink-body);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3 { color: var(--color-ink); text-wrap: balance; }
+p { text-wrap: pretty; }
+svg text { font-family: var(--font-sans); }
+}
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.on-sky :focus-visible { outline-color: var(--color-white); }
+
+@utility wrap { width: 100%; margin-inline: auto; padding-inline: var(--gutter); }
+@utility section { padding-top: var(--section); }
+@utility col-wide { width: 100%; max-width: 1010px; margin-inline: auto; }
+@utility col-cards { width: 100%; max-width: 1216px; margin-inline: auto; }
+
+/* ---------- Sky ---------- */
+.sky {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-sky-950) 0%,
+    var(--color-sky-900) 7.4%,
+    var(--color-sky-800) 17.1%,
+    var(--color-sky-700) 26.7%,
+    var(--color-sky-600) 36.3%,
+    var(--color-sky-500) 46%,
+    var(--color-sky-400) 55.7%,
+    var(--color-sky-300) 65.4%,
+    var(--color-sky-200) 75%,
+    var(--color-page) 97%
+  );
+}
+/* Soft, wide darkening behind white copy so it clears 4.5:1 */
+.sky-glow {
+  --g: var(--color-sky-glow);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--g) 68%, transparent) 0%,
+    color-mix(in srgb, var(--g) 64%, transparent) 30%,
+    color-mix(in srgb, var(--g) 52%, transparent) 46%,
+    color-mix(in srgb, var(--g) 30%, transparent) 64%,
+    color-mix(in srgb, var(--g) 10%, transparent) 83%,
+    transparent 100%
+  );
+}
+/* The copy fills most of the shorter sky here, so the blue stays deep for longer */
+@media (max-width: 1023px) {
+  .sky {
+    background-image: linear-gradient(
+      180deg,
+      var(--color-sky-950) 0%, var(--color-sky-900) 14%, var(--color-sky-800) 34%, var(--color-sky-700) 68%,
+      var(--color-sky-600) 76%, var(--color-sky-300) 84%, var(--color-sky-200) 88%, var(--color-page) 98%
+    );
+  }
+}
+/* One continuous wash for the lower page: no section bands */
+.mist {
+  background-image: linear-gradient(
+    180deg,
+    var(--color-white) 0,
+    var(--color-mist-1) 700px,
+    var(--color-mist-2) 1700px,
+    var(--color-mist-3) 100%
+  );
+}
+
+.cloud-bank { width: 430px; height: 116px; }
+.cloud-left { right: calc(50% + var(--wide) / 2 - var(--cloud-lap)); }
+.cloud-right { left: calc(50% + var(--wide) / 2 - var(--cloud-lap)); }
+:root { --cloud-lap: 60px; }
+@media (min-width: 768px) {
+  :root { --cloud-lap: 120px; }
+  .cloud-bank { width: 800px; height: 215px; }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  text-align: center; text-wrap: balance; font-weight: 600; letter-spacing: -0.01em;
+  width: 100%; max-width: 360px; min-height: 60px; padding: 8px 20px;
+  font-size: 1.125rem; line-height: 1.2; border-radius: var(--radius-button);
+  transition: transform 180ms var(--ease-soft), box-shadow 180ms var(--ease-soft);
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(2px); }
+.btn-light {
+  color: var(--color-ink);
+  background: linear-gradient(180deg, #ffffff, #e8edf0);
+  box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgb(0 50 140 / 0.12), 0 8px 20px rgb(0 50 140 / 0.14);
+}
+.btn-light:hover { box-shadow: inset 0 1px 0 #fff, 0 4px 8px rgb(0 50 140 / 0.14), 0 14px 28px rgb(0 50 140 / 0.2); }
+.btn-primary {
+  --lip: 4px;
+  color: var(--color-white);
+  background: var(--color-accent-small);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 calc(-1 * var(--lip)) 0 var(--color-accent-deep), 0 8px 20px rgb(24 119 250 / 0.22);
+}
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), inset 0 calc(-1 * var(--lip)) 0 var(--color-accent-deep), 0 14px 28px rgb(24 119 250 / 0.3); }
+.btn-primary:active { --lip: 2px; }
+@media (min-width: 768px) {
+  .btn { width: auto; max-width: none; }
+  .btn-light { min-height: 69px; padding-inline: 30px; font-size: 1.375rem; }
+  .btn-primary {
+    min-height: 84px; padding-inline: 38px; font-size: 1.5rem;
+    background: linear-gradient(180deg, var(--color-accent-top), var(--color-accent-bottom));
+  }
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes drift { from { transform: translateX(-6px); } to { transform: translateX(6px); } }
+@keyframes swap-a { 0%, 42% { opacity: 1; filter: blur(0); } 50%, 92% { opacity: 0; filter: blur(8px); } 100% { opacity: 1; filter: blur(0); } }
+@keyframes swap-b { 0%, 42% { opacity: 0; filter: blur(8px); } 50%, 92% { opacity: 1; filter: blur(0); } 100% { opacity: 0; filter: blur(8px); } }
+@keyframes drop { from { transform: translate(-50%, -90px); } }
+
+/* Hero copy only moves: fading it in would delay first paint */
+@keyframes lift-in { from { transform: translateY(16px); } }
+h1.rise, p.rise { animation-name: lift-in; }
+.rise { animation: rise 600ms var(--ease-soft) backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.drift { animation: drift 24s ease-in-out infinite alternate; }
+.drift-back { animation-direction: alternate-reverse; }
+/* Tiles with two entries blur from one to the other */
+.swap-a, .swap-b { animation: swap-a 9s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1.6s); }
+.swap-b { opacity: 0; animation-name: swap-b; }
+.swap-group:hover :is(.swap-a, .swap-b) { animation-play-state: paused; }
+
+/* MotionRoot adds .pre only to elements below the fold, so content shows without JS */
+[data-reveal] { transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft); transition-delay: calc(var(--i, 0) * 60ms); }
+[data-reveal].pre { opacity: 0; transform: translateY(20px); }
+.draw { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1200ms var(--ease-soft) 250ms; }
+.pre .draw { stroke-dashoffset: 1; }
+.settle { transition: transform 700ms var(--ease-soft) 200ms; }
+.pre .settle { transform: scale(0.9); }
+
+.lift { transition: transform 300ms var(--ease-soft), box-shadow 300ms var(--ease-soft); }
+.lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-raised); }
+.shift { transition: transform 400ms var(--ease-soft); }
+.lift:hover .shift { transform: translateY(-3px); }
+.zoom { transition: transform 500ms var(--ease-soft); }
+.group:hover .zoom { transform: scale(1.03); }
+
+.soft { filter: drop-shadow(0 4px 8px rgb(20 50 100 / 0.12)); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal].pre { opacity: 1; transform: none; }
+  .pre .draw { stroke-dashoffset: 0; }
+  .pre .settle { transform: none; }
+}
+
+.sky-panel {
+  background-image: linear-gradient(180deg, var(--color-sky-950), var(--color-sky-900) 16%, var(--color-sky-800) 42%, var(--color-sky-700) 74%, var(--color-sky-400) 88%, var(--color-sky-300));
+}
+
+/* Stays dark enough behind white text; only lightens where the clouds begin */
+.sky-column {
+  background-image: linear-gradient(180deg, var(--color-sky-950), var(--color-sky-900) 25%, var(--color-sky-800) 58%, var(--color-sky-700) 88%, var(--color-sky-400));
+}
+.sky-tile {
+  background-image: linear-gradient(180deg, var(--color-sky-950), var(--color-sky-900) 22%, var(--color-sky-800) 45%, var(--color-sky-600) 72%, var(--color-sky-300));
+}
+
+/* ---------- Before / after cards ---------- */
+.mood {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(135deg, var(--m1), var(--m2) 55%, var(--m3)) padding-box,
+    linear-gradient(135deg, var(--edge), color-mix(in srgb, var(--edge) 22%, var(--m2)) 45%, var(--m3)) border-box;
+  box-shadow: var(--shadow-raised);
+}
+.mood-before {
+  --m1: var(--color-before-1); --m2: var(--color-before-2); --m3: var(--color-before-3);
+  --edge: var(--color-before-edge); --icon: var(--color-before-icon); --title: var(--color-before-title);
+  color: rgb(255 255 255 / 0.72);
+}
+.mood-after {
+  --m1: var(--color-after-1); --m2: var(--color-after-2); --m3: var(--color-after-3);
+  --edge: var(--color-after-edge); --icon: var(--color-after-icon); --title: var(--color-after-title);
+  color: rgb(255 255 255 / 0.94);
+}
+.mood-icon { color: var(--icon); }
+.mood-title { color: var(--title); }
+.mood-badge { color: var(--icon); background: color-mix(in srgb, var(--icon) 22%, var(--m1)); }
